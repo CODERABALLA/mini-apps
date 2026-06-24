@@ -4,23 +4,21 @@ import { useState } from "react";
 
 const Counter = () => {
     const [count, setCount] = useState(0);
+    const [step, setStep] = useState(1);
     const [inputValue, setInputValue] = useState("");
 
-    const decrease = () => {
-        setCount((prev) => prev - 1);
-    };
-
-    const increase = () => {
-        setCount((prev) => prev + 1);
-    };
+    const decrease = () => setCount((prev) => prev - step);
+    const increase = () => setCount((prev) => prev + step);
+    const reset = () => setCount(0);
 
     const handleSetCount = () => {
         const newValue = Number(inputValue);
-        if (!Number.isNaN(newValue)) {
-            setCount(newValue);
-        }
+        if (!Number.isNaN(newValue)) setCount(newValue);
         setInputValue("");
     };
+
+    const colorClass =
+        count > 0 ? "text-green-600" : count < 0 ? "text-red-600" : "text-black";
 
     return (
         <div className="flex flex-col items-center gap-6 p-8">
@@ -32,7 +30,9 @@ const Counter = () => {
                     −
                 </button>
 
-                <span className="text-2xl font-bold w-16 text-center">{count}</span>
+                <span className={`text-3xl font-bold w-20 text-center ${colorClass}`}>
+                    {count}
+                </span>
 
                 <button
                     onClick={increase}
@@ -40,6 +40,27 @@ const Counter = () => {
                 >
                     +
                 </button>
+            </div>
+
+            <button
+                onClick={reset}
+                className="bg-gray-400 text-white px-4 py-1 rounded text-sm"
+            >
+                Reset
+            </button>
+
+            <div className="flex items-center gap-2">
+                <label className="text-sm text-gray-600">Step:</label>
+                {[1, 5, 10].map((s) => (
+                    <button
+                        key={s}
+                        onClick={() => setStep(s)}
+                        className={`px-3 py-1 rounded text-sm ${step === s ? "bg-black text-white" : "bg-gray-200 text-black"
+                            }`}
+                    >
+                        {s}
+                    </button>
+                ))}
             </div>
 
             <div className="flex items-center gap-2">
